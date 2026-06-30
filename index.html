@@ -324,18 +324,33 @@
   .cert-name { font-size: 13px; font-weight: 500; color: var(--text); }
   .cert-org { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-  /* ── PRINT BUTTON ── */
-  .fab {
+  /* ── DOWNLOAD / PRINT ── */
+  .fab-group {
     position: fixed; bottom: 32px; right: 32px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    z-index: 50;
+  }
+  .fab {
     background: var(--blue); color: #fff;
     border: none; border-radius: 28px; padding: 12px 22px;
     font-family: inherit; font-size: 13px; font-weight: 500;
     cursor: pointer; display: flex; align-items: center; gap: 8px;
     box-shadow: 0 4px 20px rgba(26,58,107,.3);
     transition: background .2s, box-shadow .2s;
-    z-index: 50;
+    text-decoration: none; white-space: nowrap;
   }
   .fab:hover { background: var(--accent); box-shadow: 0 6px 28px rgba(0,112,243,.35); }
+  .fab.secondary {
+    background: var(--white); color: var(--blue);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(26,58,107,.12);
+    font-size: 12px; padding: 9px 16px;
+  }
+  .fab.secondary:hover { background: var(--blue-light); color: var(--blue); }
+  .fab-menu { display: none; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .fab-group.open .fab-menu { display: flex; }
+  .fab-toggle .fab-chevron { transition: transform .2s; }
+  .fab-group.open .fab-toggle .fab-chevron { transform: rotate(180deg); }
 
   /* ── ANIMATIONS ── */
   @keyframes fadeUp {
@@ -372,10 +387,13 @@
     .projects-grid { grid-template-columns: 1fr; }
     .filter-bar { gap: 6px; }
     .filter-btn { padding: 4px 11px; font-size: 11px; }
+    .fab-group { bottom: 20px; right: 16px; left: 16px; align-items: stretch; }
+    .fab-menu { align-items: stretch; width: 100%; }
+    .fab, .fab.secondary { justify-content: center; width: 100%; }
   }
 
   @media print {
-    .fab, .filter-bar, .modal-overlay { display: none !important; }
+    .fab-group, .filter-bar, .modal-overlay { display: none !important; }
     body { font-size: 11px; background: white; }
     .exp-body { max-height: none !important; opacity: 1 !important; }
     header { animation: none; opacity: 1; }
@@ -851,13 +869,97 @@
   </div>
 </div>
 
-<!-- FAB -->
-<button class="fab" onclick="window.print()">
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-  Print / Save PDF
-</button>
+<!-- DOWNLOAD / PRINT -->
+<div class="fab-group" id="fabGroup">
+  <div class="fab-menu" id="fabMenu">
+    <a class="fab secondary" href="exports/Laurent-Nave-CV.docx" download="Laurent-Nave-CV.docx">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Word (.docx)
+    </a>
+    <button class="fab secondary" type="button" onclick="downloadCvHtml(true)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      HTML with images
+    </button>
+    <button class="fab secondary" type="button" onclick="downloadCvHtml(false)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      HTML text only
+    </button>
+    <button class="fab secondary" type="button" onclick="window.print()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Print / PDF
+    </button>
+  </div>
+  <button class="fab fab-toggle" type="button" onclick="document.getElementById('fabGroup').classList.toggle('open')">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Download CV
+    <svg class="fab-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+</div>
 
 <script>
+// ── OFFLINE HTML DOWNLOAD (embeds images when requested)
+async function blobToDataUrl(blob) {
+  return new Promise(function(resolve) {
+    var reader = new FileReader();
+    reader.onload = function() { resolve(reader.result); };
+    reader.readAsDataURL(blob);
+  });
+}
+
+window.downloadCvHtml = async function(withImages) {
+  var clone = document.documentElement.cloneNode(true);
+  var doc = clone;
+
+  ['.fab-group', '.filter-bar', '.modal-overlay', 'script'].forEach(function(sel) {
+    doc.querySelectorAll(sel).forEach(function(el) { el.remove(); });
+  });
+  doc.querySelectorAll('.section-hint, .exp-toggle-hint').forEach(function(el) { el.remove(); });
+
+  doc.querySelectorAll('.exp-card').forEach(function(card) {
+    card.classList.add('open');
+    var body = card.querySelector('.exp-body');
+    if (body) {
+      body.classList.add('open');
+      body.style.maxHeight = 'none';
+      body.style.opacity = '1';
+    }
+  });
+
+  var imgs = Array.from(doc.querySelectorAll('img[src*="cv-images/"]'));
+  for (var i = 0; i < imgs.length; i++) {
+    var img = imgs[i];
+    if (withImages) {
+      try {
+        var resp = await fetch(img.getAttribute('src'));
+        var blob = await resp.blob();
+        img.setAttribute('src', await blobToDataUrl(blob));
+      } catch (e) {
+        img.remove();
+      }
+    } else if (img.classList.contains('header-photo')) {
+      img.remove();
+    } else {
+      var thumb = img.closest('.project-thumb');
+      if (thumb) thumb.remove();
+    }
+  }
+
+  var style = doc.querySelector('style');
+  if (style) {
+    style.textContent += '\n.fab-group,.filter-bar,.modal-overlay,.section-hint,.exp-toggle-hint{display:none!important;}\n.exp-body{max-height:none!important;opacity:1!important;}\nheader,.section{opacity:1!important;animation:none!important;}\nbody{background:#fff;}';
+  }
+
+  var html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  var suffix = withImages ? 'with-images' : 'no-images';
+  var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Laurent-Nave-CV-' + suffix + '.html';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  document.getElementById('fabGroup').classList.remove('open');
+};
+
 // ── FILTER
 window.filterExperiences = function(filter, btn) {
   var btns = document.querySelectorAll('.filter-btn');

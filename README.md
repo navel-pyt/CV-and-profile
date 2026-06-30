@@ -45,3 +45,22 @@ PM tools      Figma · Notion · Jira · Salesforce
 - Email: nave.laurent@gmail.com
 - LinkedIn: [linkedin.com/in/laurentnave](https://linkedin.com/in/laurentnave)
 - Location: St. Louis, France (open to remote / hybrid)
+
+---
+
+## 📥 Shareable exports
+
+Pre-built files live in [`exports/`](exports/). Regenerate after editing `index.html`:
+
+```bash
+pip install -r requirements.txt
+python scripts/build_exports.py
+```
+
+| File | Use case |
+|---|---|
+| `Laurent-Nave-CV.docx` | Email attachments, ATS uploads, recruiters |
+| `Laurent-Nave-CV-with-images.html` | Single offline HTML file — images embedded as base64 |
+| `Laurent-Nave-CV-no-images.html` | Lightweight HTML — text only, no broken image links |
+
+On the live CV page, use **Download CV** (bottom-right) for the same options in one click.

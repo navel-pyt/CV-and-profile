@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Laurent Nave — Senior Product Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --blue: #1A3A6B;
+    --blue-mid: #2952A3;
+    --blue-light: #EEF3FB;
+    --accent: #0070F3;
+    --text: #1a1a1a;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #fafafa;
+    --white: #ffffff;
+    --tag-bg: #F0F4FF;
+    --tag-color: #2952A3;
+    --green: #059669;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 1000px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── HEADER ── */
+  header {
+    padding: 52px 0 36px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+    opacity: 0; animation: fadeUp .6s .1s forwards;
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; }
+  .header-name h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px; font-weight: 400; color: var(--blue);
+    letter-spacing: -.5px; line-height: 1.1;
+  }
+  .header-name .tagline {
+    margin-top: 6px; font-size: 14px; color: var(--muted);
+    font-weight: 300; letter-spacing: .3px;
+  }
+  .header-links { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .header-links a {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    transition: color .2s;
+  }
+  .header-links a:hover { color: var(--accent); }
+  .header-links a svg { width: 14px; height: 14px; }
+  .header-identity { display: flex; align-items: center; gap: 18px; }
+  .header-photo {
+    width: 76px; height: 76px; border-radius: 50%;
+    object-fit: cover; object-position: top center;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+  }
+  .header-contact {
+    margin-top: 16px; display: flex; flex-wrap: wrap; gap: 20px;
+  }
+  .contact-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .contact-item svg { width: 13px; height: 13px; }
+
+  /* ── SECTION TITLES ── */
+  .section { margin-bottom: 52px; opacity: 0; animation: fadeUp .5s forwards; }
+  .section:nth-child(1) { animation-delay: .2s; }
+  .section:nth-child(2) { animation-delay: .3s; }
+  .section:nth-child(3) { animation-delay: .4s; }
+  .section:nth-child(4) { animation-delay: .5s; }
+  .section:nth-child(5) { animation-delay: .55s; }
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.8px;
+    text-transform: uppercase; color: var(--blue);
+  }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+  .section-hint { font-size: 11px; color: var(--muted); font-weight: 400; white-space: nowrap; opacity: .7; }
+
+  /* ── INTRO ── */
+  .intro-block { margin-bottom: 44px; }
+  .intro-text {
+    font-size: 14.5px; line-height: 1.8; color: #374151;
+    border-left: 3px solid var(--accent);
+    padding-left: 20px;
+    max-width: 820px;
+  }
+  .intro-text strong { color: var(--blue); font-weight: 600; }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 28px;
+  }
+  .filter-btn {
+    padding: 5px 14px; border-radius: 20px;
+    border: 1px solid var(--border); background: var(--white);
+    font-size: 12px; font-weight: 500; color: var(--muted);
+    cursor: pointer; transition: all .18s; font-family: inherit;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--blue); border-color: var(--blue); color: #fff;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 5px; top: 8px;
+    bottom: 0; width: 1px; background: var(--border);
+  }
+  .exp-card {
+    position: relative; margin-bottom: 32px;
+    transition: opacity .3s, transform .3s;
+  }
+  .exp-card.hidden { display: none; }
+  .exp-card::before {
+    content: ''; position: absolute; left: -22px; top: 8px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--white); border: 2px solid var(--blue-mid);
+    transition: background .2s;
+  }
+  .exp-card.active-exp::before { background: var(--blue); }
+
+  .exp-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 8px; cursor: pointer;
+    padding: 6px 8px; margin: -6px -8px; border-radius: 8px; transition: background .18s;
+  }
+  .exp-header:hover { background: var(--blue-light); }
+  .exp-title-block {}
+  .exp-role {
+    font-size: 15px; font-weight: 600; color: var(--text);
+    transition: color .2s;
+  }
+  .exp-card:hover .exp-role { color: var(--accent); }
+  .exp-company {
+    font-size: 13px; color: var(--blue-mid); font-weight: 500; margin-top: 2px;
+  }
+  .exp-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: var(--muted);
+  }
+  .exp-date { white-space: nowrap; }
+  .exp-location { color: var(--muted); }
+  .exp-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;
+  }
+  .tag {
+    padding: 2px 10px; border-radius: 4px;
+    background: var(--tag-bg); color: var(--tag-color);
+    font-size: 11px; font-weight: 500;
+  }
+  .exp-body {
+    overflow: hidden; max-height: 0;
+    transition: max-height .45s cubic-bezier(0.4,0,0.2,1), opacity .3s;
+    opacity: 0;
+  }
+  .exp-body.open { max-height: 2000px; opacity: 1; }
+  .exp-body-inner { padding-top: 14px; }
+  .exp-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .exp-bullets li {
+    font-size: 13px; color: #374151; padding-left: 14px; position: relative; line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 1px;
+  }
+  .exp-chevron {
+    width: 15px; height: 15px; color: var(--accent);
+    transition: transform .3s, color .2s; flex-shrink: 0;
+  }
+  .exp-chevron-btn {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--blue-light); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: background .18s, border-color .18s, box-shadow .18s;
+  }
+  .exp-header:hover .exp-chevron-btn {
+    background: var(--accent); border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(0,112,243,.12);
+  }
+  .exp-header:hover .exp-chevron-btn .exp-chevron { color: #fff; }
+  .exp-card.open .exp-chevron-btn {
+    background: var(--blue); border-color: var(--blue);
+  }
+  .exp-card.open .exp-chevron-btn .exp-chevron { color: #fff; transform: rotate(180deg); }
+  .exp-toggle-hint {
+    font-size: 11px; color: var(--accent); font-weight: 500; white-space: nowrap;
+    margin-top: 4px; opacity: 1; transition: opacity .2s; letter-spacing: .2px;
+    text-align: right;
+  }
+  .exp-card.open .exp-toggle-hint { opacity: 0; pointer-events: none; }
+
+  /* ── PRODUCT DEMOS / SCREENSHOTS ── */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
+  }
+  .project-card {
+    border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden; background: var(--white);
+    transition: box-shadow .2s, transform .2s; cursor: pointer;
+  }
+  .project-card:hover {
+    box-shadow: 0 8px 32px rgba(26,58,107,.08);
+    transform: translateY(-2px);
+  }
+  .project-thumb {
+    width: 100%; aspect-ratio: 16/9; overflow: hidden;
+    background: var(--blue-light);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .project-thumb-inner {
+    width: 88%; height: 80%; background: var(--white);
+    border-radius: 6px; box-shadow: 0 4px 20px rgba(0,0,0,.1);
+    display: flex; flex-direction: column; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .mock-bar { height: 24px; background: #f3f4f6; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 8px; gap: 4px; }
+  .mock-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .mock-content { flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .mock-line { height: 7px; border-radius: 3px; background: #e5e7eb; }
+  .mock-line.w60 { width: 60%; }
+  .mock-line.w80 { width: 80%; }
+  .mock-line.w40 { width: 40%; }
+  .mock-chart { flex: 1; display: flex; align-items: flex-end; gap: 4px; padding: 4px 8px 4px; }
+  .mock-bar-chart { flex: 1; border-radius: 3px 3px 0 0; }
+
+  .project-info { padding: 16px; }
+  .project-name { font-weight: 600; font-size: 14px; color: var(--text); }
+  .project-company { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .project-desc { font-size: 12.5px; color: #4b5563; margin-top: 8px; line-height: 1.6; }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--accent); text-decoration: none;
+    margin-top: 10px; font-weight: 500;
+  }
+  .project-link:hover { text-decoration: underline; }
+  .project-thumb::after {
+    content: 'Open case study →';
+    position: absolute; inset: 0;
+    background: rgba(26,58,107,.82);
+    color: #fff; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .22s;
+    letter-spacing: .3px; font-family: 'DM Sans', sans-serif;
+  }
+  .project-card:hover .project-thumb::after { opacity: 1; }
+
+  /* modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.5);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--white); border-radius: 14px; max-width: 640px; width: 90%;
+    max-height: 85vh; overflow-y: auto;
+    padding: 32px; position: relative;
+    transform: scale(.96); transition: transform .2s;
+    box-shadow: 0 24px 60px rgba(0,0,0,.18);
+  }
+  .modal-overlay.open .modal { transform: scale(1); }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: none; border: none; cursor: pointer; color: var(--muted);
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: var(--blue-light); color: var(--blue); }
+  .modal-title { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--blue); margin-bottom: 4px; }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  .modal-section { margin-bottom: 18px; }
+  .modal-label { font-size: 11px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--blue-mid); margin-bottom: 8px; }
+  .modal-text { font-size: 13.5px; color: #374151; line-height: 1.7; }
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kpi-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+  .kpi { background: var(--blue-light); border-radius: 8px; padding: 10px 16px; text-align: center; }
+  .kpi-val { font-size: 20px; font-weight: 700; color: var(--blue); }
+  .kpi-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  @media (max-width: 700px) { .skills-grid { grid-template-columns: 1fr; } }
+  .skill-group { }
+  .skill-group-title {
+    font-size: 11px; font-weight: 600; color: var(--blue-mid);
+    letter-spacing: 1.4px; text-transform: uppercase;
+    margin-bottom: 12px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    padding: 3px 10px; border-radius: 4px; font-size: 12px; font-weight: 500;
+    background: var(--tag-bg); color: var(--tag-color);
+  }
+  .skill-tag.core {
+    background: var(--blue); color: #fff;
+  }
+  .skill-tag.soft {
+    background: #d1fae5; color: #065f46;
+  }
+
+  /* ── EDUCATION / CERTS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+  .edu-item, .cert-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .edu-degree { font-size: 14px; font-weight: 600; color: var(--text); }
+  .edu-school { font-size: 13px; color: var(--blue-mid); margin-top: 2px; }
+  .edu-date { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .cert-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .cert-org { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* ── DOWNLOAD / PRINT ── */
+  .fab-group {
+    position: fixed; bottom: 32px; right: 32px;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    z-index: 50;
+  }
+  .fab {
+    background: var(--blue); color: #fff;
+    border: none; border-radius: 28px; padding: 12px 22px;
+    font-family: inherit; font-size: 13px; font-weight: 500;
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 20px rgba(26,58,107,.3);
+    transition: background .2s, box-shadow .2s;
+    text-decoration: none; white-space: nowrap;
+  }
+  .fab:hover { background: var(--accent); box-shadow: 0 6px 28px rgba(0,112,243,.35); }
+  .fab.secondary {
+    background: var(--white); color: var(--blue);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(26,58,107,.12);
+    font-size: 12px; padding: 9px 16px;
+  }
+  .fab.secondary:hover { background: var(--blue-light); color: var(--blue); }
+  .fab-menu { display: none; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .fab-group.open .fab-menu { display: flex; }
+  .fab-toggle .fab-chevron { transition: transform .2s; }
+  .fab-group.open .fab-toggle .fab-chevron { transform: rotate(180deg); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounceChevron {
+    0%, 60%, 100% { transform: translateY(0); }
+    30%           { transform: translateY(6px); }
+  }
+  @keyframes bounceCard {
+    0%, 100% { transform: translateY(0); }
+    45%      { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(26,58,107,.13); }
+  }
+  .exp-card:not(.open) .exp-chevron-btn {
+    animation: bounceChevron 1.4s ease 2s 3;
+  }
+  .projects-grid .project-card:nth-child(1) { animation: bounceCard .8s ease 2.2s 2; }
+  .projects-grid .project-card:nth-child(2) { animation: bounceCard .8s ease 2.6s 2; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 620px) {
+    .header-top { flex-direction: column; gap: 0; }
+    .header-links {
+      flex-direction: row; flex-wrap: wrap;
+      align-items: center; justify-content: flex-start;
+      gap: 8px 20px; margin-top: 16px;
+    }
+    .header-photo { width: 60px; height: 60px; }
+    .header-name h1 { font-size: 28px; }
+    .header-identity { gap: 14px; }
+    .exp-header { padding: 4px 0; margin: -4px 0; }
+    .section-hint { display: none; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .filter-bar { gap: 6px; }
+    .filter-btn { padding: 4px 11px; font-size: 11px; }
+    .fab-group { bottom: 20px; right: 16px; left: 16px; align-items: stretch; }
+    .fab-menu { align-items: stretch; width: 100%; }
+    .fab, .fab.secondary { justify-content: center; width: 100%; }
+  }
+
+  @media print {
+    .fab-group, .filter-bar, .modal-overlay { display: none !important; }
+    body { font-size: 11px; background: white; }
+    .exp-body { max-height: none !important; opacity: 1 !important; }
+    header { animation: none; opacity: 1; }
+    .section { animation: none; opacity: 1; }
+  }
+
+  .fab, .filter-bar, .modal-overlay, .section-hint, .exp-toggle-hint { display: none !important; }
+  .exp-body { max-height: none !important; opacity: 1 !important; }
+  header, .section { opacity: 1 !important; animation: none !important; }
+  body { background: #fff; }
+</style>
+</head>
+<body>
+<div class="page">
+<!-- HEADER -->
+<header>
+<div class="header-top">
+<div class="header-name">
+<div class="header-identity">
+
+<div>
+<h1>Laurent Nave</h1>
+<div class="tagline">Senior Product Manager · Data &amp; Insights Products · 10+ Years</div>
+</div>
+</div>
+<div class="header-contact">
+<span class="contact-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        (+33) 6.28.55.31.17
+      </span>
+<span class="contact-item">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        St. Louis, France · French Citizen · G Permit
+      </span>
+</div>
+</div>
+<div class="header-links">
+<a href="https://github.com/navel-pyt" target="_blank">
+<svg fill="currentColor" viewbox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"></path></svg>
+          github.com/navel-pyt
+        </a>
+<a href="https://navel-pyt.github.io/CV-and-profile/#" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" x2="22" y1="12" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          portfolio.laurentnave.com
+        </a>
+<a href="https://www.linkedin.com/in/laurentnave/" target="_blank">
+<svg fill="currentColor" viewbox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path></svg>
+          LinkedIn
+        </a>
+<a href="mailto:nave.laurent@gmail.com"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="16" rx="2" width="20" x="2" y="4"></rect><polyline points="2,4 12,13 22,4"></polyline></svg>nave.laurent@gmail.com</a>
+</div>
+</div>
+</header>
+<!-- INTRO -->
+<div class="intro-block section">
+<p class="intro-text">Product Manager by training and technically curious by nature, I have spent the last 10 years at the intersection of Data, AI, and Product. My approach is rooted in <strong>de-complexification</strong>: transforming intricate signals into simple, actionable solutions. To streamline the journey from concept to product, I take a hands-on approach — leveraging Python prototyping, statistical analysis, and GenAI pipelines — to validate business value early and build a shared language with engineering teams.</p>
+</div>
+<!-- EXPERIENCE -->
+<div class="section">
+<div class="section-header">
+<span class="section-title">Professional Experience</span>
+<div class="section-line"></div>
+
+</div>
+
+<div class="timeline" id="timeline">
+<!-- Ogury -->
+<div class="exp-card active-exp open" data-tags="data-products,adtech">
+<div class="exp-header" onclick="toggleExp(this.closest('.exp-card'))">
+<div class="exp-title-block">
+<div class="exp-role">Confirmed Product Manager — Data &amp; Insights</div>
+<div class="exp-company">Ogury</div>
+<div class="exp-tags">
+<span class="tag">AI/ML</span>
+<span class="tag">Data Products</span>
+<span class="tag">Product Engineering</span>
+<span class="tag">Geo Targeting</span>
+<span class="tag">MRC Audit</span>
+<span class="tag">Agentic AI</span>
+</div>
+</div>
+<div style="display:flex;align-items:flex-start;gap:12px;">
+<div>
+<div class="exp-meta">
+<span class="exp-date">Jan 2024 — Present</span>
+<span>·</span>
+<span class="exp-location">Paris, FR</span>
+</div>
+
+</div>
+<div class="exp-chevron-btn">
+<svg class="exp-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</div>
+</div>
+</div>
+<div class="exp-body open" style="max-height:none;opacity:1;">
+<div class="exp-body-inner">
+<p class="exp-desc">Driving Ogury's data product strategy across four interconnected initiatives — survey infrastructure, geo-based audience targeting, sales enablement tooling, and data marketplace — operating at the intersection of product management and product engineering.</p>
+<div style="margin-bottom:14px;">
+<div style="font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px;">Survey Machine Learning &amp; MRC Audit</div>
+<ul class="exp-bullets">
+<li>Industrialized a data collection method using surveys to qualify the web: defined QA requirements with Product Analytics, coordinated engineering for data table delivery.</li>
+<li>Drove MRC (Media Rating Council) audit readiness end-to-end: designed the compliance framework and managed remediation coordination with engineering teams.</li>
+<li>Improved the existing extrapolation model using the long tail method.</li>
+<li>Designed survey creative formats and sequential logic to improve respondent retention and signal quality; tracked answer rate, yield with A/B tests.</li>
+</ul>
+</div>
+<div style="margin-bottom:14px;">
+<div style="font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px;">Geo Data &amp; Audience Targeting — 16 Countries (Global)</div>
+<ul class="exp-bullets">
+<li>Led full product definition for geo-based audience targeting: wrote data requirements, PoC test delivery across Census health data.</li>
+<li>Fetched open source data from official statistics portal × 16-country usable for targeting. 3,828 associations documented with QA status.</li>
+<li>Solo-shipped <strong>Geo Insight</strong> — an interactive dashboard to enabled sales QA of 200+ personas by country without engineering support.</li>
+<li>Used Python and SQL independently (augmented by AI) for statistical QA: distribution analysis, correlation avoidance, z-score validation before data purchase decisions.</li>
+<li>Go-to-market with sales teams delivered <strong>+15% average reach uplift</strong> across 16 markets.</li>
+</ul>
+</div>
+<div style="margin-bottom:14px;">
+<div style="font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px;">SalesPitch &amp; DATOS Brand Explorer — Agentic AI Tooling</div>
+<ul class="exp-bullets">
+<li>Built <strong>SalesPitch</strong>: an agentic pipeline — upload a campaign brief → Gemini 2.0 decodes signals → sales asset exported (Hook Email, ElevatorPitch Script, 10-slide deck, 3-act narrative).</li>
+<li>Built <strong>Clickstream Brand Explorer</strong>: an interactive dashboard with Sankey user journey diagrams, behavior funnels, lookalike site analysis, and category benchmarks.</li>
+<li>Both tools deliberately scoped as <em>high-fidelity prototypes on real data samples</em> — architected for engineering handoff, with documented structure, requirements, and deployment configs.</li>
+</ul>
+</div>
+</div><!-- /exp-body-inner -->
+</div><!-- /exp-body -->
+</div><!-- /exp-card Ogury -->
+<!-- CitizenAnalytics -->
+<div class="exp-card open" data-tags="consulting">
+<div class="exp-header" onclick="toggleExp(this.closest('.exp-card'))">
+<div class="exp-title-block">
+<div class="exp-role">Founder &amp; Consultant — Digital Product &amp; AI Innovation</div>
+<div class="exp-company">CitizenAnalytics</div>
+<div class="exp-tags">
+<span class="tag">GenAI</span>
+<span class="tag">Product Prototyping</span>
+<span class="tag">CivicTech</span>
+<span class="tag">Strategic Consulting</span>
+</div>
+</div>
+<div style="display:flex;align-items:flex-start;gap:12px;">
+<div>
+<div class="exp-meta">
+<span class="exp-date">Oct 2022 — Dec 2023</span>
+<span>·</span>
+<span class="exp-location">Basel/Mulhouse</span>
+</div>
+
+</div>
+<div class="exp-chevron-btn">
+<svg class="exp-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</div>
+</div>
+</div>
+<div class="exp-body open" style="max-height:none;opacity:1;">
+<div class="exp-body-inner">
+<p class="exp-desc">Founded a consultancy at the intersection of AI product development and civic tech — delivering digital transformation missions while co-building a generative AI platform for French legislators.</p>
+<ul class="exp-bullets">
+<li>Co-developed a generative AI platform (OpenAI API + Firebase) to assist French deputies and senators in drafting legislative communications and proposals.</li>
+<li>Designed UX architecture and backend logic for an internal-facing app using API-based workflows, in collaboration with a freelance solutions architect.</li>
+<li>Delivered consulting missions on digital enablement (Salesforce, cloud adoption, automation) for SME clients; advised on data maturity and digital-first transitions.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Roche Analytics -->
+<div class="exp-card open" data-tags="data-products,pharma">
+<div class="exp-header" onclick="toggleExp(this.closest('.exp-card'))">
+<div class="exp-title-block">
+<div class="exp-role">IT Product Manager — Commercial Data &amp; Analytics</div>
+<div class="exp-company">Roche Ltd — Pharma Informatics</div>
+<div class="exp-tags">
+<span class="tag">Data Lake</span>
+<span class="tag">Customer Journey</span>
+<span class="tag">Agile</span>
+<span class="tag">CX Measurement</span>
+</div>
+</div>
+<div style="display:flex;align-items:flex-start;gap:12px;">
+<div>
+<div class="exp-meta">
+<span class="exp-date">Jun 2020 — Sep 2022</span>
+<span>·</span>
+<span class="exp-location">Basel, CH</span>
+</div>
+
+</div>
+<div class="exp-chevron-btn">
+<svg class="exp-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</div>
+</div>
+</div>
+<div class="exp-body open" style="max-height:none;opacity:1;">
+<div class="exp-body-inner">
+<p class="exp-desc">Defined unified product vision and strategy across commercial data and analytics initiatives; led empowered agile squads to deliver measurable business value for pharma marketing teams.</p>
+<ul class="exp-bullets">
+<li>Established and led empowered squads with clear OKRs; championed agile methodologies and iterative value delivery across affiliate marketing and HQ stakeholders.</li>
+<li>Fostered strategic roadmap alignment for Phase IV, Access, and Patient Support Programs.</li>
+<li>Developed a standardized digital data management framework and established a centralized data marketplace.</li>
+<li>Key initiatives: Customer Journey Mapping, CX Measurement, Digital Data Lake.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Roche Cloud -->
+<div class="exp-card open" data-tags="pharma">
+<div class="exp-header" onclick="toggleExp(this.closest('.exp-card'))">
+<div class="exp-title-block">
+<div class="exp-role">IT Product Owner — Finance Public Cloud</div>
+<div class="exp-company">Roche Ltd — GIS Infrastructure Services</div>
+<div class="exp-tags">
+<span class="tag">Cloud FinOps</span>
+<span class="tag">AWS / Azure</span>
+<span class="tag">Cost Modeling</span>
+<span class="tag">Enterprise Cloud</span>
+</div>
+</div>
+<div style="display:flex;align-items:flex-start;gap:12px;">
+<div>
+<div class="exp-meta">
+<span class="exp-date">Sep 2017 — May 2020</span>
+<span>·</span>
+<span class="exp-location">Kaiseraugst, CH</span>
+</div>
+
+</div>
+<div class="exp-chevron-btn">
+<svg class="exp-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</div>
+</div>
+</div>
+<div class="exp-body open" style="max-height:none;opacity:1;">
+<div class="exp-body-inner">
+<p class="exp-desc">Led Roche IT's expansion into public cloud services — defining scope, access controls, service catalogs, and a transparent cloud cost model.</p>
+<ul class="exp-bullets">
+<li>Drove Enterprise Cloud Foundation project governance; developed an equitable cloud cost allocation and chargeback model using data visualization tooling.</li>
+<li>Led agile squads with CI/CD focus; employed design thinking for user-centric cloud service design.</li>
+<li><strong>Cost savings: ~€150K in 2019 and ~€1M in 2020</strong> through optimized cloud provisioning strategy.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Roche ITSM -->
+<div class="exp-card open" data-tags="pharma">
+<div class="exp-header" onclick="toggleExp(this.closest('.exp-card'))">
+<div class="exp-title-block">
+<div class="exp-role">Project Coordinator — Application Readiness</div>
+<div class="exp-company">Roche Ltd — GIS Application Services</div>
+<div class="exp-tags">
+<span class="tag">ServiceNow</span>
+<span class="tag">ITSM</span>
+<span class="tag">SAP</span>
+</div>
+</div>
+<div style="display:flex;align-items:flex-start;gap:12px;">
+<div>
+<div class="exp-meta">
+<span class="exp-date">Jan 2016 — Sep 2017</span>
+<span>·</span>
+<span class="exp-location">Basel, CH</span>
+</div>
+
+</div>
+<div class="exp-chevron-btn">
+<svg class="exp-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+</div>
+</div>
+</div>
+<div class="exp-body open" style="max-height:none;opacity:1;">
+<div class="exp-body-inner">
+<ul class="exp-bullets">
+<li>Implemented ServiceNow (ITSM): defined configurations and modeling for SAP systems, improving impact assessment and KPI tracking.</li>
+<li>Enhanced Training Management System: streamlined compliance processes, defined roles, and implemented audit reporting.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- PROJECTS / PRODUCT DEMOS -->
+<div class="section">
+<div class="section-header">
+<span class="section-title">Product Work &amp; Demos</span>
+<div class="section-line"></div>
+
+</div>
+<div class="projects-grid">
+<div class="project-card" data-modal="ml-model">
+
+<div class="project-info">
+<div class="project-name">Geo Data &amp; Audience Targeting</div>
+<div class="project-company">Ogury · 16 countries (Global) · 2024</div>
+<div class="project-desc">Product definition, vendor management, statistical QA (z-scores, correlations) across Census, Mastercard/Visa, INSEE datasets. Solo-built GeoJSON viz tool for sales QA of 200+ personas. +15% reach uplift.</div>
+<a class="project-link" href="https://github.com/navel-pyt/Geo-Insights-map" onclick="event.stopPropagation()" target="_blank">View on GitHub →</a>
+</div>
+</div>
+<div class="project-card" data-modal="salespitch">
+
+<div class="project-info">
+<div class="project-name">SalesPitch — Agentic AI Insights</div>
+<div class="project-company">Ogury · Solo Product Engineering · 2024–2025</div>
+<div class="project-desc">End-to-end agentic tool: upload a campaign brief → Gemini decodes signals → audience segments recommended → geo-confirmed → sales asset generated. DuckDB + ClickHouse + Python + Gemini API.</div>
+<a class="project-link" href="https://github.com/navel-pyt/Sales_Pitch" onclick="event.stopPropagation()" target="_blank">View on GitHub →</a>
+</div>
+</div>
+<div class="project-card" data-modal="survey-infra">
+
+<div class="project-info">
+<div class="project-name">Survey Infrastructure &amp; MRC Audit</div>
+<div class="project-company">Ogury · 2024 · 20M+ responses</div>
+<div class="project-desc">Industrialized PoC into production-grade survey stack. Built QA dashboard (Vault), coordinated MRC audit end-to-end — answer rate, yield rate, datapoints per SSP tracked in real time.</div>
+</div>
+</div>
+<div class="project-card" data-modal="data-marketplace">
+
+<div class="project-info">
+<div class="project-name">Data Marketplace — Product Vision</div>
+<div class="project-company">Ogury · Discovery · 2025</div>
+<div class="project-desc">Defining an agentic AI loop: from brief → insights generation → Salesforce KPIs → delivery metrics → agency feedback. Closes the loop between data, sales, and performance measurement.</div>
+<a class="project-link" href="#" onclick="event.stopPropagation()">Portfolio →</a>
+</div>
+</div>
+<div class="project-card" data-modal="genai-civic">
+
+<div class="project-info">
+<div class="project-name">GenAI Legislative Platform</div>
+<div class="project-company">CitizenAnalytics · Founder · 2023</div>
+<div class="project-desc">AI platform for French legislators: real-time citizen sentiment, GenAI legislative drafting, multi-channel communication generation (Twitter, Instagram, LinkedIn). OpenAI API + Firebase.</div>
+<a class="project-link" href="https://github.com/navel-pyt" onclick="event.stopPropagation()" target="_blank">View on GitHub →</a>
+</div>
+</div>
+</div>
+</div>
+<!-- SKILLS -->
+<div class="section">
+<div class="section-header">
+<span class="section-title">Skills &amp; Expertise</span>
+<div class="section-line"></div>
+</div>
+<div class="skills-grid" id="skillsGrid">
+<div class="skill-group">
+<div class="skill-group-title">Product Management</div>
+<div class="skill-tags">
+<span class="skill-tag core">Strategy &amp; Vision</span>
+<span class="skill-tag core">User Discovery &amp; UX Arch</span>
+<span class="skill-tag core">OKR &amp; Roadmap</span>
+<span class="skill-tag core">Stakeholder Management</span>
+<span class="skill-tag">Go-to-Market</span>
+<span class="skill-tag">Agile / Scrum / SAFe</span>
+<span class="skill-tag">Design Thinking</span>
+<span class="skill-tag">ITSM</span>
+</div>
+</div>
+<div class="skill-group">
+<div class="skill-group-title">Technical Leverage (AI/Data)</div>
+<div class="skill-tags">
+<span class="skill-tag core">GenAI &amp; Agentic Pipelines</span>
+<span class="skill-tag core">Python &amp; SQL</span>
+<span class="skill-tag core">Statistical Analysis</span>
+<span class="skill-tag core">Rapid Prototyping</span>
+<span class="skill-tag">Cloud FinOps (AWS / Azure)</span>
+<span class="skill-tag">ClickHouse / DuckDB</span>
+<span class="skill-tag">GeoJSON / Leaflet.js</span>
+<span class="skill-tag">Gemini / OpenAI API</span>
+<span class="skill-tag">Figma / Streamlit</span>
+<span class="skill-tag">Data QA &amp; Validation</span>
+</div>
+</div>
+<div class="skill-group">
+<div class="skill-group-title">Soft Power</div>
+<div class="skill-tags">
+<span class="skill-tag soft">Decomplexifier</span>
+<span class="skill-tag soft">Storytelling</span>
+<span class="skill-tag soft">Creative Problem Solving</span>
+<span class="skill-tag soft">Resilient Doer</span>
+<span class="skill-tag soft">Experimenter</span>
+<span class="skill-tag soft">Adaptability</span>
+<span class="skill-tag soft">Fast Decision Making</span>
+<span class="skill-tag soft">Compassionate</span>
+<span class="skill-tag soft">Agile Mindset</span>
+</div>
+</div>
+</div>
+</div>
+<!-- EDUCATION & CERTS -->
+<div class="section">
+<div class="section-header">
+<span class="section-title">Education &amp; Certifications</span>
+<div class="section-line"></div>
+</div>
+<div class="two-col">
+<div>
+<div style="font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue-mid);margin-bottom:16px;">Education</div>
+<div class="edu-item">
+<div class="edu-degree">M.B.A. International Business</div>
+<div class="edu-school">ISM — Paris</div>
+<div class="edu-date">2014 – 2015</div>
+</div>
+<div class="edu-item">
+<div class="edu-degree">M.S. Développement Marketing &amp; Commercial</div>
+<div class="edu-school">ISEG — Strasbourg</div>
+<div class="edu-date">2009 – 2014</div>
+</div>
+<div class="edu-item">
+<div class="edu-degree">B.S. Economics (Exchange)</div>
+<div class="edu-school">Tongji University — Shanghai</div>
+<div class="edu-date">Jan – Jun 2013</div>
+</div>
+</div>
+<div>
+<div style="font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue-mid);margin-bottom:16px;">Certifications</div>
+<div class="cert-item"><div class="cert-name">Agile Scrum Master</div><div class="cert-org">LearnQuest · 2022</div></div>
+<div class="cert-item"><div class="cert-name">Professional Project Management</div><div class="cert-org">Google · 2022</div></div>
+<div class="cert-item"><div class="cert-name">Lean 6 Sigma Yellow Belt</div><div class="cert-org">University System of Georgia · 2022</div></div>
+<div class="cert-item"><div class="cert-name">Cloud Financial Operations</div><div class="cert-org">Amazon Web Services · 2018</div></div>
+<div class="cert-item"><div class="cert-name">Cloud Cost Optimization</div><div class="cert-org">Microsoft Azure · 2018</div></div>
+<div class="cert-item"><div class="cert-name">Healthcare Marketplace Specialization</div><div class="cert-org">Coursera · 2016</div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- MODALS -->
+
+<!-- DOWNLOAD / PRINT -->
+<div class="fab-group" id="fabGroup">
+<div class="fab-menu" id="fabMenu">
+
+
+
+
+</div>
+
+</div>
+
+</body>
+</html>
