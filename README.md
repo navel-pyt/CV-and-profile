@@ -1,47 +1,59 @@
-# Laurent Nave — Data and Insights Product Manager
+# Laurent Nave — CV & Profile
 
-> I build data products and AI-powered tools at the intersection of product strategy and hands-on engineering.  
-> Senior PM @ Ogury · AdTech · Audience Intelligence · GenAI
+CV interactif + exports multi-formats.
 
----
+## Partager ton CV
 
-## 🛠 What I build
+| Format | Comment |
+|---|---|
+| **URL web** | https://navel-pyt.github.io/CV-and-profile/ |
+| **PDF** | `.\export-cv.ps1` → `exports/Laurent-Nave-CV.pdf` |
+| **DOCX** | `.\export-cv.ps1` → `exports/Laurent-Nave-CV.docx` |
+| **Print** | Bouton en bas a droite sur le site, ou `Ctrl+P` |
 
-I'm a PM who prototypes. Most of my work lives at the boundary between product definition and solo engineering — scoping what's possible, building high-fidelity proofs of concept on real data, then handing off to engineering with documented architecture and clear requirements.
+### URL directe vers PDF (apres commit des exports)
 
-| Project | Stack | Status |
-|---|---|---|
-| [SalesPitch — Agentic AI](#) | Flask · Gemini 2.0 · DuckDB · ClickHouse | Prototype → eng handoff |
-| [DATOS Brand Explorer](#) | Streamlit · DuckDB · S3 · Plotly | Internal tool |
-| [Geo Insight Dashboards](#) | Flask · Leaflet.js · GeoJSON · Northflank | Deployed |
-| [Geo Association Matrix](#) | Python · Pandas · Excel | 592 personas × 16 countries |
-| [GenAI Legislative Platform](#) | OpenAI API · Firebase · Figma | MVP delivered |
-
----
-
-## 📊 Current focus @ Ogury
-
-- **Audience targeting via geo intelligence** — mapping 592 personas to ZIP-level signals across 16 countries using Mastercard transactional data, Census, and public registries
-- **Agentic AI for sales enablement** — brief → persona recommendation → geo-confirmed audience → sales asset, powered by Gemini 2.0
-- **Survey infrastructure & MRC audit** — production-grade survey stack, QA framework, audit compliance
-
----
-
-## 🧰 Tech I use
+Si tu commites les fichiers dans `exports/` :
 
 ```
-Languages     Python · SQL
-Data          DuckDB · ClickHouse · Pandas · GeoJSON
-AI / LLM      Gemini API · OpenAI API · TF-IDF scoring
-Frameworks    Flask · Streamlit · Leaflet.js
-Infra         Northflank · S3 · Git
-PM tools      Figma · Notion · Jira · Salesforce
+https://github.com/navel-pyt/CV-and-profile/raw/main/exports/Laurent-Nave-CV.pdf
 ```
 
----
+## Workflow local
 
-## 📬 Contact
+```powershell
+cd D:\Github\CV-and-profile
+.\export-cv.ps1 -OpenExports
+```
 
-- Email: nave.laurent@gmail.com
-- LinkedIn: [linkedin.com/in/laurentnave](https://linkedin.com/in/laurentnave)
-- Location: St. Louis, France (open to remote / hybrid)
+Puis pour publier une nouvelle version :
+
+```powershell
+git add index.html cv-images/
+git commit -m "update CV"
+git push
+# GitHub Pages se met a jour automatiquement (1-2 min)
+```
+
+Pour partager PDF/DOCX en lien GitHub :
+
+```powershell
+git add -f exports/Laurent-Nave-CV.pdf exports/Laurent-Nave-CV.docx
+git commit -m "update CV exports"
+git push
+```
+
+## Prerequis
+
+- **PDF** : Microsoft Edge (deja installe sur Windows)
+- **DOCX** : Pandoc (`winget install JohnMacFarlane.Pandoc`)
+
+## Structure
+
+```
+CV-and-profile/
+├── index.html          # CV web (source principale)
+├── cv-images/          # photos et visuels projets
+├── export-cv.ps1       # genere PDF + DOCX
+└── exports/            # fichiers generes (gitignore par defaut)
+```

@@ -1,0 +1,3 @@
+# Fichiers generes localement (regenerer avec ./export-cv.ps1)
+exports/*.pdf
+exports/*.docx
